@@ -1,0 +1,8 @@
+[project]
+name = "testgap"
+version = "0.1.0"
+description = "Scan Python projects for modules without matching tests."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+
