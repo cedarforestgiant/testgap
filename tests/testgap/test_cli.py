@@ -46,5 +46,16 @@ class CliTests(unittest.TestCase):
         path.write_text(contents, encoding="utf-8")
 
 
+    def test_scaffold_reports_nothing_when_all_files_are_tested(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            root = Path(tmp_dir).resolve()
+            self._write(root / "src" / "service.py", "def run() -> int:\n    return 1\n")
+            self._write(root / "tests" / "test_service.py", "import unittest\n")
+
+            exit_code, output = self._run_cli(["scaffold", str(root), "--dry-run"])
+
+            self.assertEqual(exit_code, 0)
+            self.assertIn("Nothing to scaffold.", output)
+
 if __name__ == "__main__":
     unittest.main()
